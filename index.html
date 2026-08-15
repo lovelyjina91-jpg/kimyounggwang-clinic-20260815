@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>김영광의 분사 기초 다지기 클리닉 — 영핏 지나티처</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background: #f0f4f4; color: #2d3436; min-height: 100vh; display: flex; justify-content: center; padding: 20px 14px; }
+  .wrap { width: 100%; max-width: 560px; }
+  .card { background: #fff; border-radius: 16px; padding: 26px 22px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 14px; }
+  h1 { font-size: 1.25rem; color: #2e7d6e; margin-bottom: 6px; }
+  .sub { font-size: 0.88rem; color: #778; margin-bottom: 18px; line-height: 1.5; }
+  .badge { display: inline-block; background: #e4efec; color: #2e7d6e; font-size: 0.78rem; font-weight: bold; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; }
+  input[type=text] { width: 100%; padding: 13px; font-size: 1.05rem; border: 1.5px solid #cdd; border-radius: 10px; }
+  .btn { display: block; width: 100%; margin-top: 14px; padding: 14px; font-size: 1.05rem; font-weight: bold; color: #fff; background: #2e7d6e; border: none; border-radius: 10px; cursor: pointer; }
+  .btn:disabled { background: #b8c4c2; cursor: default; }
+  .progress { font-size: 0.85rem; color: #789; margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .srctag { display: inline-block; font-size: 0.75rem; color: #2e7d6e; background: #e8f3f1; border-radius: 6px; padding: 2px 8px; margin-bottom: 10px; }
+  .bar { height: 6px; background: #e3ecea; border-radius: 3px; margin-bottom: 14px; overflow: hidden; }
+  .bar > div { height: 100%; background: #2e7d6e; border-radius: 3px; width: 0; transition: width .25s; }
+  .tip { background: #fff8e6; border: 1px solid #f2e2b3; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.88rem; line-height: 1.7; color: #6b5a1e; }
+  .tip .tip-label { font-weight: bold; color: #a07800; display: block; margin-bottom: 4px; }
+  .qtext { font-size: 1.03rem; line-height: 1.65; margin-bottom: 16px; }
+  .choice { display: block; width: 100%; text-align: left; padding: 13px 14px; margin-bottom: 9px; font-size: 0.98rem; background: #f6f9f8; border: 1.5px solid #dde5e3; border-radius: 10px; cursor: pointer; line-height: 1.45; }
+  .choice:active { background: #e2efec; }
+  .num { color: #2e7d6e; font-weight: bold; margin-right: 6px; }
+  .short-box input { margin-bottom: 4px; }
+  .short-hint { font-size: 0.78rem; color: #9aa; margin-top: 2px; }
+  .score-big { font-size: 2rem; font-weight: bold; color: #2e7d6e; text-align: center; margin: 10px 0; }
+  .exp { background: #f6f9f8; border-left: 4px solid #2e7d6e; border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; font-size: 0.9rem; line-height: 1.6; }
+  .exp.wrong { border-left-color: #c0392b; }
+  .exp b { color: #2e7d6e; }
+  .exp.wrong .exp-head b { color: #c0392b; }
+  .ans-line { display: block; margin: 3px 0 6px; font-size: 0.85rem; color: #667; }
+  .footer { text-align: center; font-size: 0.8rem; color: #9ab; margin: 8px 0 20px; }
+  .hidden { display: none; }
+  .keyhint { text-align: center; font-size: 0.78rem; color: #9aa; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 시작 화면 -->
+  <div class="card" id="start-card">
+    <div class="badge">영핏 지나티처 · 오답 클리닉</div>
+    <h1>김영광의 분사 기초 다지기 클리닉 🌱</h1>
+    <p class="sub">이번엔 <b>기초를 아주 탄탄하게</b> — 총 <b>45문항, 3개 영역</b><br>
+    1영역 <b>분사의 기본</b>(15) · 2영역 <b>분사구문 만들기</b>(15) · 3영역 <b>한 걸음 더</b>(15)<br>
+    문제 위에 <b>개념 카드 + 이번 시험에서 틀린 이유</b>가 있어요 — 꼭 먼저 읽고 풀기! 💡<br>
+    한 개념당 <b>쉬운 문제 5개씩</b> 반복해서, 손에 완전히 붙게 만들 거예요.<br>
+    중간중간 <b>직접 써보는 주관식</b>도 있어요 — 철자·전치사까지 정확하게!<br>
+    영역이 끝날 때마다 결과를 복사해서 지나티처에게 카톡으로 보내주세요!<br>
+    풀던 기록은 자동 저장되니 중간에 꺼져도 이어서 할 수 있어요 😊<br>
+    기초가 탄탄하면 최상위권은 자동! 영광 화이팅 💪 이름을 입력하고 시작하세요.</p>
+    <input type="text" id="name-input" placeholder="이름을 입력하세요" maxlength="20" autocomplete="off">
+    <button class="btn" id="start-btn" disabled>시작하기</button>
+  </div>
+
+  <!-- 이어하기 화면 -->
+  <div class="card hidden" id="resume-card">
+    <h1>이어서 풀 수 있어요! 🔄</h1>
+    <p class="sub" id="resume-info"></p>
+    <button class="btn" id="resume-btn">이어서 하기</button>
+    <button class="btn" id="restart-btn" style="background:#b8c4c2">처음부터 다시 하기</button>
+  </div>
+
+  <!-- 문제 화면 -->
+  <div class="card hidden" id="quiz-card">
+    <div class="progress"><span id="prog-num"></span><span id="prog-pct"></span></div>
+    <div class="bar"><div id="bar-fill"></div></div>
+    <span class="srctag" id="srctag"></span>
+    <div class="tip" id="tipbox"></div>
+    <div class="qtext" id="qtext"></div>
+    <div id="choices"></div>
+    <p class="keyhint" id="keyhint">숫자키 1~4로도 선택할 수 있어요</p>
+  </div>
+
+  <!-- 영역별 결과 화면 -->
+  <div class="card hidden" id="sec-result-card">
+    <h1 id="sec-result-title"></h1>
+    <div class="score-big" id="sec-score"></div>
+    <p class="sub" id="sec-wrong" style="text-align:center"></p>
+    <button class="btn" id="sec-copy-btn"></button>
+    <button class="btn" id="next-sec-btn" style="background:#38699e"></button>
+    <div id="total-block" class="hidden" style="margin-top:22px; border-top:2px dashed #dde5e3; padding-top:18px">
+      <p class="sub" style="text-align:center; margin-bottom:4px">🏆 전체 최종 결과</p>
+      <div class="score-big" id="total-score"></div>
+      <p class="sub" id="total-detail" style="text-align:center"></p>
+      <button class="btn" id="total-copy-btn">전체 결과 복사 (카톡용)</button>
+    </div>
+    <div style="margin-top:20px">
+      <p class="sub" style="margin-bottom:10px">📝 이 영역 해설 — 틀린 문제 위주로 꼭 읽어보세요!</p>
+      <div id="sec-explanations"></div>
+    </div>
+  </div>
+
+  <div class="footer">영핏 지나티처 · 기초부터 차근차근, 영광 화이팅 💪</div>
+</div>
+
+<script>
+"use strict";
+
+/* ══════ 결과 자동 전송 (영핏 공통, 학생 화면엔 표시 안 함) ══════ */
+var ENGFIT_SUBMIT_URL = "https://script.google.com/macros/s/AKfycbz5IC3cEtaBGW10qZhrjwtjdtGugmcmYb4ZTHS4k-1LOqTRYzW-LfoAPyFB_ShjAqNp/exec";
+async function engfitSubmit(r) {
+  var body = JSON.stringify(r);
+  try {
+    var res = await fetch(ENGFIT_SUBMIT_URL, { method: "POST", body: body });
+    var j = await res.json();
+    return j.ok === true;
+  } catch (e) {
+    try {
+      await fetch(ENGFIT_SUBMIT_URL, { method: "POST", mode: "no-cors", body: body });
+      return true;
+    } catch (e2) { return false; }
+  }
+}
+
+/* ══════ 개념 카드 + 오답 이유 (문제 위에 표시) ══════ */
+var TIPS = {
+"1. 감정 분사 — 주면 -ing, 받으면 -ed": "감정을 나타내는 동사(excite, surprise, frustrate, impress, amaze, bore, interest…)는 분사로 쓸 때 딱 두 가지로 갈려요.<br>• <b>감정을 주는 쪽(원인)</b> → <b>-ing</b> : The game is <b>exciting</b>. (경기가 흥분을 줌)<br>• <b>감정을 받는 쪽(사람)</b> → <b>-ed</b> : I am <b>excited</b>. (내가 흥분을 느낌)<br>🔎 확인법: <b>'이건 감정을 준 거야, 받은 거야?'</b> 딱 한 번만 물어보세요!<br>📌 이번 시험 포인트: ① 'can be a <b>frustrated</b> task' ✗ → <b>일(task)이 좌절감을 주는</b> 쪽 → <b>frustrating</b> ○ ② 'the <b>impressing</b> army general' ✗ → <b>장군이 감동을 받은</b> 쪽 → <b>impressed</b> ○ ③ 'I was really <b>amazed</b>' ○ 이건 완벽했어요 👏 사람이 주어면 -ed!",
+"2. 명사 뒤 분사 — 스스로 하면 -ing, 당하면 p.p.": "분사가 명사를 꾸밀 때는 <b>그 명사가 직접 하는 동작인지</b>만 보면 돼요.<br>• 명사가 <b>스스로 함(능동)</b> → <b>-ing</b> : the stars <b>shining</b> in the sky (스스로 빛나는 별)<br>• 명사가 <b>당함(수동)</b> → <b>p.p.</b> : a letter <b>written</b> in English (쓰여진 편지)<br>🔎 확인법: 명사 뒤에 <b>(who/which + be)</b>를 몰래 넣어보기 → the stars (which are) shining ○<br>📌 이번 시험 포인트: 'if there are <b>describing</b> star patterns' ✗ → 별자리 무늬는 누군가가 <b>설명해 준</b> 것이니까 <b>described</b> ○! 같은 문제의 'stars <b>shining</b> like jewels'는 정확히 맞혔어요 — 별은 스스로 빛나니까 -ing! 둘의 차이를 느껴보세요 ✨",
+"3. 분사가 길어지면 명사 뒤로, 순서는 끝까지": "분사가 <b>혼자</b>면 명사 <b>앞</b>, <b>딸린 말이 있으면</b> 명사 <b>뒤</b>예요.<br>• a <b>broken</b> window (앞) / a window <b>broken by the ball</b> (뒤)<br>• 분사가 두 개면 <b>and</b>로 잇고 <b>둘 다 같은 형태</b>: the gas <b>produced and used</b><br>• 장소·전치사구는 <b>분사 뒤</b>에 붙여요: all the gas produced and used <b>in Korea</b><br>📌 이번 시험 포인트: '한국에서 생산되고 이용되는 거의 모든 가스' → 영광이는 'all the gas <b>in Korea</b> produced'라고 순서를 바꿔 썼어요. 정답은 <b>all the gas produced and used in Korea</b> ○! <b>and used</b>도 빠졌었죠. 배열 문제는 <b>준 단어를 하나도 빠짐없이</b>가 규칙이에요 💎",
+"4. 콤마 뒤에 덧붙는 동작은 -ing": "한 문장에 <b>진짜 동사는 하나</b>! 접속사(and) 없이 콤마로 동사를 또 이으면 틀려요.<br>규칙: <b>주된 동작은 동사 그대로</b>, <b>콤마 뒤에 덧붙는 동작은 분사(-ing)</b>로!<br>She moved to Europe, <b>earning</b> huge fame. (= and earned huge fame)<br>The building fell down, <b>injuring</b> two people.<br>📌 이번 시험 포인트: 'She moved to Europe in 1899 and lived there…, ③ <b>earned</b> huge fame' ✗ → 앞에 이미 moved, lived라는 동사가 있으니 <b>earning</b> ○! 영광이가 <b>earning</b>이라고 고친 건 정확했어요 👏 이제 이 감각을 5문제로 완전히 굳혀봐요.",
+"5. 분사구문 만들기 3단계 (능동)": "접속사가 있는 문장 → 분사구문으로 바꾸는 순서는 딱 세 단계!<br>① <b>접속사를 지운다</b> (While, Because, When…)<br>② 주어가 주절과 <b>같으면 지운다</b><br>③ 동사를 <b>-ing</b>로 바꾼다<br>While she was talking with her brother, she watched him. → <b>Talking with her brother</b>, she watched him.<br>💡 부정은 <b>Not</b>을 맨 앞에: <b>Not knowing</b> what to say, he said nothing.<br>📌 이번 시험 포인트: 07번 <b>Talking with her brother</b> ○, 09번 <b>Not knowing what to say</b> ○, 05번 <b>Thinking that everything was safe</b> ○ — 이 세 개는 완벽했어요! 기본기는 이미 있으니 5문제로 확인만 하고 넘어가요 😊",
+"6. 수동 분사구문 — Being p.p. (보통 Being은 생략)": "분사구문의 주어가 그 동작을 <b>당하는</b> 쪽이면 <b>Being p.p.</b>로 시작해요. 그리고 이 <b>Being은 거의 항상 생략</b>해서 <b>p.p.로 바로 시작</b>하는 게 자연스러워요.<br>As it was uprooted by the storm, the tree fell. → <b>(Being) Uprooted by the storm</b>, the tree fell.<br>🔎 확인법: 주절 주어가 <b>스스로 하는 거야, 당하는 거야?</b> → 당하면 p.p.!<br>📌 이번 시험 포인트: ① 'When it is served with milk and sugar, oatmeal is…' → 오트밀은 <b>제공되는</b> 쪽이니 <b>Served with milk and sugar</b> ○ (영광이가 쓴 Serving ✗ — 오트밀이 남을 대접하는 게 아니죠!) ② 08번은 <b>Uprooted by the storm</b> ○ — <b>It being</b>은 필요 없어요. 그 이유는 다음 카드에서!",
+"7. 주어를 남길까 지울까? (독립분사구문)": "분사구문의 주어를 남길지 말지는 <b>딱 하나</b>로 정해져요.<br>• 주절 주어와 <b>같다</b> → <b>지운다</b><br>• 주절 주어와 <b>다르다</b> → <b>남긴다</b> (독립분사구문)<br>Uprooted by the storm, <b>the tree</b> fell. (it = the tree → 지움)<br><b>It being</b> Friday, I watched a movie. / <b>There being</b> no food, we ordered pizza. (다르니까 남김)<br>📌 이번 시험 포인트: 08번에서 '<b>It being</b> uprooted by the storm, the tree fell'이라고 썼죠. 여기서 it은 바로 <b>the tree</b> — 주절 주어와 <b>같아요</b>! 그래서 it도 being도 지우고 <b>Uprooted by the storm</b> ○. 지난번 'It being Friday'는 남기는 게 맞았고, 이번엔 지우는 게 맞아요. <b>같으면 지우고 다르면 남긴다</b>, 이 한 줄만 외우면 끝! 🔑",
+"8. 완료 분사구문 — having p.p. / having been p.p.": "분사구문의 일이 <b>주절보다 먼저</b> 일어났으면 <b>having p.p.</b>를 써요.<br>• 능동 + 먼저 → <b>having p.p.</b> : <b>Having finished</b> my homework, I went out.<br>• 수동 + 먼저 → <b>having been p.p.</b> : <b>Having been canceled</b>, the concert…<br>🔎 확인법: 두 일 사이에 <b>시간 차이</b>가 있나? 있으면 having!<br>📌 이번 시험 포인트: 10번 'Since the concert <b>was canceled</b>, the audience <b>is</b> demanding…' — 취소는 <b>이미 지났고</b> 요구는 <b>지금</b>이에요. 그래서 그냥 being이 아니라 <b>The concert having been canceled</b> ○! 그리고 여기선 concert ≠ audience라 <b>주어 The concert를 남기는</b> 것도 맞았어요 👏 (7번 카드와 반대 상황!)",
+"9. with + 목적어 + 분사 (~한 채로)": "'<b>~한 채로 / ~하면서</b>'는 <b>with + 목적어 + 분사</b> 세트로 써요. 분사 형태는 <b>목적어와의 관계</b>로 정해요.<br>• 목적어가 <b>스스로</b> → <b>-ing</b> : with her daughter <b>drawing</b>, with tears <b>running</b><br>• 목적어가 <b>당함</b> → <b>p.p.</b> : with her eyes <b>closed</b>, with his arms <b>folded</b><br>⚠️ <b>with를 빠뜨리지 않기</b> + 뒤에 붙는 <b>전치사구까지 끝까지</b> 쓰기!<br>📌 이번 시험 포인트: 04번 정답은 <b>with her daughter drawing the flowers in front of them</b>. 영광이는 앞에 필요 없는 drawing을 하나 더 쓰고, 마지막 <b>in front of them</b>을 끝까지 못 썼어요. 개념은 맞았는데 <b>끝맺음</b>에서 감점! 다 쓰고 나서 <b>소리 내어 한 번 읽기</b> 🗣️"
+};
+
+/* ══════ 문제 데이터 (3영역 × 15문항 = 45문항) ══════ */
+var ALL = [
+/* ═══════════ 1영역 · 분사의 기본 (1~15) ═══════════ */
+/* 카드1: 감정 분사 (1~5) */
+{"src":"1. 감정 분사 — 주면 -ing, 받으면 -ed","q":"빈칸에 알맞은 형태를 고르세요.<br><b>The soccer game was very ______. [excite]</b>","choices":["exciting","excited","excite","to excite"],"answer":"exciting","exp":"경기가 <b>우리에게 흥분을 주는</b> 쪽이에요 → <b>-ing</b> → <b>exciting</b>! 축구 경기가 정말 신났다 ⚽ 만약 excited를 쓰면 '경기가 흥분을 느꼈다'가 되어 이상하죠."},
+{"src":"1. 감정 분사 — 주면 -ing, 받으면 -ed","q":"빈칸에 알맞은 형태를 고르세요.<br><b>I was so ______ at the loud noise. [surprise]</b>","choices":["surprised","surprising","surprise","to surprise"],"answer":"surprised","exp":"<b>I(사람)</b>가 놀람을 <b>받은</b> 쪽 → <b>-ed</b> → <b>surprised</b>! 사람이 주어면 거의 항상 -ed라고 기억해도 좋아요 😊"},
+{"src":"1. 감정 분사 — 주면 -ing, 받으면 -ed","type":"short","q":"이번 시험에 나왔던 문장이에요! 빈칸에 알맞은 한 단어를 쓰세요.<br><b>Trying to stop an unwanted habit can be a ______ task. [frustrate]</b><br>(원치 않는 습관을 그만두려고 애쓰는 것은 좌절감을 주는 일일 수 있다.)","hint":"일(task)이 좌절감을 '주는' 쪽이에요! (한 단어)","answers":["frustrating"],"answer":"frustrating","exp":"정답은 <b>frustrating</b>! 시험에서 frustrated라고 썼던 바로 그 자리예요. <b>task(일)가 좌절감을 주는</b> 쪽이니까 <b>-ing</b>! frustrated를 쓰면 '좌절감을 느끼는 일'이라는 이상한 뜻이 돼요. 우리말 해석에 <b>'~을 주는'</b>이 있으면 -ing 신호등이 켜진 거예요 🚦"},
+{"src":"1. 감정 분사 — 주면 -ing, 받으면 -ed","q":"빈칸에 알맞은 형태를 고르세요.<br><b>The ______ general gave the soldier a medal. [impress]</b><br>(감동받은 장군이 그 군인에게 훈장을 주었다.)","choices":["impressed","impressing","impress","impression"],"answer":"impressed","exp":"장군이 군인의 용기에 <b>감동을 받은</b> 쪽 → <b>-ed</b> → <b>impressed</b>! 시험에서 impressing이라고 썼던 자리예요. 사람(general)이 감정을 느끼면 언제나 <b>-ed</b> 🎖️"},
+{"src":"1. 감정 분사 — 주면 -ing, 받으면 -ed","q":"다음 중 어법상 <u>틀린</u> 것을 고르세요.","choices":["I am boring in this class.","The class is boring.","I am interested in music.","The news was shocking."],"answer":"I am boring in this class.","exp":"내가 지루함을 <b>느끼는</b> 것이니까 <b>I am bored</b> ○! 'I am boring'은 '<b>내가 남을 지루하게 만드는 사람이다</b>'라는 뜻이 돼요 😅 나머지는 전부 맞아요 — 수업이 지루함을 주고(boring), 내가 관심을 느끼고(interested), 뉴스가 충격을 주죠(shocking)."},
+/* 카드2: 명사 뒤 분사 (6~10) */
+{"src":"2. 명사 뒤 분사 — 스스로 하면 -ing, 당하면 p.p.","q":"빈칸에 알맞은 형태를 고르세요.<br><b>Look at the stars ______ in the night sky. [shine]</b>","choices":["shining","shone","shine","to shine"],"answer":"shining","exp":"별은 <b>스스로 빛나는</b> 것 → 능동 → <b>shining</b>! 시험의 'stars shining like jewels'에서 영광이가 정확히 맞힌 부분이에요 ✨ the stars (which are) shining — (which are)를 넣어보면 확실해져요."},
+{"src":"2. 명사 뒤 분사 — 스스로 하면 -ing, 당하면 p.p.","q":"빈칸에 알맞은 형태를 고르세요.<br><b>The letter ______ in English is for my dad. [write]</b>","choices":["written","writing","wrote","writes"],"answer":"written","exp":"편지는 스스로 쓰는 게 아니라 <b>쓰여진</b> 것 → 수동 → <b>written</b>! write–wrote–<b>written</b>. 과거형 wrote는 분사 자리에 절대 올 수 없어요 ⛔"},
+{"src":"2. 명사 뒤 분사 — 스스로 하면 -ing, 당하면 p.p.","q":"이번 시험 문장이에요! 빈칸에 알맞은 형태를 고르세요.<br><b>It might be easier if there are ______ star patterns. [describe]</b>","choices":["described","describing","describe","description"],"answer":"described","exp":"별자리 무늬는 <b>누군가가 설명해 준</b> 것 → 수동 → <b>described</b>! 시험에서 describing이라고 되어 있던 걸 <b>described</b>로 고친 게 정답이었어요 👏 같은 문장의 shining(별이 스스로 빛남)과 비교하면 차이가 확 느껴지죠?"},
+{"src":"2. 명사 뒤 분사 — 스스로 하면 -ing, 당하면 p.p.","q":"빈칸에 알맞은 형태를 고르세요.<br><b>The boy ______ the guitar is my brother. [play]</b>","choices":["playing","played","plays","to play"],"answer":"playing","exp":"소년이 <b>스스로 기타를 치는</b> 것 → 능동 → <b>playing</b>! 기타를 치고 있는 저 소년이 내 형이야 🎸"},
+{"src":"2. 명사 뒤 분사 — 스스로 하면 -ing, 당하면 p.p.","q":"다음 중 어법상 <u>틀린</u> 것을 고르세요.","choices":["a book writing in Korean","a sleeping baby","the girl dancing on the stage","a window broken by the ball"],"answer":"a book writing in Korean","exp":"책은 <b>쓰여지는</b> 것이니까 <b>a book written in Korean</b> ○! 나머지는 전부 맞아요 — 자고 있는 아기(스스로), 무대에서 춤추는 소녀(스스로), 공에 깨진 창문(당함). 하나씩 '스스로야, 당하는 거야?' 물어보는 습관이 붙고 있어요 💪"},
+/* 카드3: 분사 위치·순서 (11~15) */
+{"src":"3. 분사가 길어지면 명사 뒤로, 순서는 끝까지","q":"우리말과 같도록 바르게 배열한 것을 고르세요.<br><b>'한국에서 생산되고 이용되는 거의 모든 가스'</b>","choices":["almost all the gas produced and used in Korea","almost all the gas in Korea produced and used","almost all the gas producing and using in Korea","almost all the gas produce and use in Korea"],"answer":"almost all the gas produced and used in Korea","exp":"순서는 <b>명사 → 분사 → 딸린 말</b>! <b>almost all the gas</b>(명사) + <b>produced and used</b>(분사 두 개) + <b>in Korea</b>(장소) ○ 이번 시험에서 영광이는 in Korea를 분사 앞으로 보냈는데, <b>딸린 말은 항상 분사 뒤</b>예요 😊"},
+{"src":"3. 분사가 길어지면 명사 뒤로, 순서는 끝까지","q":"빈칸에 알맞은 형태를 고르세요.<br><b>The songs ______ by BTS are famous around the world. [love]</b>","choices":["loved","loving","love","to love"],"answer":"loved","exp":"노래는 사람들에게 <b>사랑받는</b> 것 → 수동 → <b>loved</b>! by가 보이면 수동의 강력한 신호예요 🎵 The songs (which are) loved by BTS fans~"},
+{"src":"3. 분사가 길어지면 명사 뒤로, 순서는 끝까지","q":"빈칸에 알맞은 형태를 고르세요.<br><b>Don't touch the ______ glass! [break]</b> (깨진 유리)","choices":["broken","breaking","broke","breaks"],"answer":"broken","exp":"유리는 <b>깨진</b> 것 → <b>broken</b>! 그리고 분사가 <b>혼자</b>일 때는 명사 <b>앞</b>에 와요 → the <b>broken</b> glass ○. 딸린 말이 붙으면 뒤로 가죠 → the glass <b>broken by the ball</b> ○"},
+{"src":"3. 분사가 길어지면 명사 뒤로, 순서는 끝까지","type":"short","q":"이번 시험 문장이에요! 빈칸에 알맞은 <b>세 단어</b>를 쓰세요.<br><b>Almost all the gas ______ in Korea is natural gas.</b><br>(한국에서 생산되고 이용되는 거의 모든 가스는 천연가스이다.) [produce / and / use]","hint":"분사 두 개를 and로 이어요. 생산'되고' 이용'되는' → 둘 다 수동! (세 단어)","answers":["produced and used"],"answer":"produced and used","exp":"정답은 <b>produced and used</b>! 시험에서 <b>and used</b>를 빠뜨렸던 자리예요. 가스는 스스로 생산하는 게 아니라 <b>생산되고 이용되는</b> 쪽이니 둘 다 <b>p.p.</b>, 그리고 두 분사는 <b>and</b>로 이어요. 배열 문제는 <b>준 단어를 하나도 빠짐없이</b>가 규칙! 💎"},
+{"src":"3. 분사가 길어지면 명사 뒤로, 순서는 끝까지","q":"다음 중 어법상 <u>틀린</u> 것을 고르세요.","choices":["the cookies by my mom baked","the cookies baked by my mom","a fallen leaf","the man standing at the door"],"answer":"the cookies by my mom baked","exp":"명사 뒤에는 <b>분사가 먼저</b>, 딸린 말(by my mom)이 <b>그 뒤</b>! → <b>the cookies baked by my mom</b> ○ 🍪 우리말은 '엄마가 구운 쿠키'라서 순서가 반대로 느껴지지만, 영어는 <b>명사 → 분사 → 딸린 말</b> 순서를 지켜요."},
+
+/* ═══════════ 2영역 · 분사구문 만들기 (16~30) ═══════════ */
+/* 카드4: 콤마 뒤 -ing (16~20) */
+{"src":"4. 콤마 뒤에 덧붙는 동작은 -ing","q":"빈칸에 알맞은 형태를 고르세요.<br><b>The building fell down, ______ two people. [injure]</b>","choices":["injuring","injured","injure","injures"],"answer":"injuring","exp":"앞에 이미 <b>fell</b>이라는 진짜 동사가 있어요. 콤마 뒤에 덧붙는 동작은 <b>-ing</b> → <b>injuring</b>! (= and injured two people) 건물이 무너져서 두 명이 다쳤다."},
+{"src":"4. 콤마 뒤에 덧붙는 동작은 -ing","q":"이번 시험 문장이에요! 빈칸에 알맞은 형태를 고르세요.<br><b>She moved to Europe in 1899, ______ huge fame for her new style of dancing. [earn]</b>","choices":["earning","earned","earn","earns"],"answer":"earning","exp":"앞에 <b>moved</b>라는 동사가 이미 있죠. 콤마 뒤에 덧붙는 동작 → <b>earning</b> ○! 시험에서 earned로 되어 있던 걸 영광이가 <b>earning</b>으로 고친 게 정답이었어요 👏 (= and earned huge fame)"},
+{"src":"4. 콤마 뒤에 덧붙는 동작은 -ing","q":"빈칸에 알맞은 형태를 고르세요.<br><b>He sat on the sofa, ______ TV. [watch]</b>","choices":["watching","watched","watch","watches"],"answer":"watching","exp":"진짜 동사는 <b>sat</b> 하나! 콤마 뒤 동작은 <b>watching</b> ○ 📺 그는 소파에 앉아서 TV를 보았다. (= and watched TV)"},
+{"src":"4. 콤마 뒤에 덧붙는 동작은 -ing","q":"다음 중 어법상 <u>틀린</u> 것을 고르세요.","choices":["She entered the room, turned on the light.","She entered the room, turning on the light.","She entered the room and turned on the light.","Entering the room, she turned on the light."],"answer":"She entered the room, turned on the light.","exp":"접속사(and) 없이 동사 두 개(<b>entered</b>, <b>turned</b>)를 콤마로만 이으면 안 돼요! 고치는 방법은 두 가지 — ① <b>and</b>를 넣거나 ② 뒤 동사를 <b>-ing</b>로 바꾸거나. 나머지 세 개는 전부 맞는 문장이에요 😊"},
+{"src":"4. 콤마 뒤에 덧붙는 동작은 -ing","type":"short","q":"빈칸에 알맞은 한 단어를 쓰세요.<br><b>The storm hit the town, ______ many houses. [destroy]</b>","hint":"콤마 뒤에 덧붙는 동작이에요! (한 단어)","answers":["destroying"],"answer":"destroying","exp":"정답은 <b>destroying</b>! 진짜 동사는 <b>hit</b> 하나예요. 폭풍이 마을을 덮쳐서 많은 집을 파괴했다. 콤마 뒤에 결과가 덧붙을 때는 <b>-ing</b>가 정답이에요 🌪️"},
+/* 카드5: 분사구문 만들기 3단계 (21~25) */
+{"src":"5. 분사구문 만들기 3단계 (능동)","q":"분사구문으로 바꿀 때 빈칸에 알맞은 것을 고르세요.<br><b>While she was talking with her brother, she watched him closely.</b><br>→ <b>______ with her brother, she watched him closely.</b>","choices":["Talking","Talked","Talk","To talk"],"answer":"Talking","exp":"① 접속사 While 지우기 ② 주어 she가 같으니 지우기 ③ 동사를 -ing로 → <b>Talking</b> ○ 시험 07번에서 영광이가 정확히 맞힌 문제예요 👏 3단계만 순서대로 하면 절대 안 틀려요!"},
+{"src":"5. 분사구문 만들기 3단계 (능동)","q":"분사구문으로 바꿀 때 빈칸에 알맞은 것을 고르세요.<br><b>Because he didn't know what to say, he said nothing.</b><br>→ <b>______ what to say, he said nothing.</b>","choices":["Not knowing","Knowing not","Don't knowing","Not known"],"answer":"Not knowing","exp":"부정은 <b>Not을 분사 맨 앞</b>에! → <b>Not knowing</b> ○ 시험 09번도 완벽했어요 👏 'Knowing not'처럼 뒤에 붙이면 안 되고, didn't의 흔적(Don't)도 남기지 않아요."},
+{"src":"5. 분사구문 만들기 3단계 (능동)","q":"분사구문으로 바꿀 때 빈칸에 알맞은 것을 고르세요.<br><b>As I thought that everything was safe, I crossed the road.</b><br>→ <b>______ that everything was safe, I crossed the road.</b>","choices":["Thinking","Thought","Think","To think"],"answer":"Thinking","exp":"접속사 As 지우고, 주어 I 지우고, 동사를 -ing로 → <b>Thinking</b> ○ 시험 05번 'Thinking that everything was safe'도 정확했어요! 과거형 <b>Thought</b>는 분사 자리에 올 수 없다는 것만 기억하세요 ⛔"},
+{"src":"5. 분사구문 만들기 3단계 (능동)","type":"short","q":"분사구문으로 바꿀 때 빈칸에 알맞은 한 단어를 쓰세요.<br><b>When I walked along the beach, I found a shell.</b><br>→ <b>______ along the beach, I found a shell. [walk]</b>","hint":"접속사 지우고 → 주어 지우고 → 동사를 -ing로! (첫 글자는 대문자)","answers":["Walking"],"answer":"Walking","exp":"정답은 <b>Walking</b>! 문장 맨 앞이니 첫 글자는 대문자 <b>W</b>. 해변을 걷다가 조개껍데기를 발견했다 🐚 3단계(접속사 삭제 → 주어 삭제 → -ing)를 손으로 한 번씩 밟으면 실수가 사라져요."},
+{"src":"5. 분사구문 만들기 3단계 (능동)","q":"다음 문장을 분사구문으로 <u>바르게</u> 바꾼 것을 고르세요.<br><b>Because she felt tired, she went to bed early.</b>","choices":["Feeling tired, she went to bed early.","Felt tired, she went to bed early.","She feeling tired, she went to bed early.","Because feeling tired, she went to bed early."],"answer":"Feeling tired, she went to bed early.","exp":"<b>Feeling tired</b> ○! ② Felt는 과거형이라 ✗ ③ 주어 she가 주절과 같으니 남기면 ✗ ④ 접속사 Because는 지워야 하니 ✗ — 세 가지 실수 유형을 한 번에 정리한 문제예요 😊"},
+/* 카드6: 수동 분사구문 (26~30) */
+{"src":"6. 수동 분사구문 — Being p.p. (보통 Being은 생략)","q":"분사구문으로 바꿀 때 빈칸에 알맞은 것을 고르세요.<br><b>As it was seen from the sky, the city looked small.</b><br>→ <b>______ from the sky, the city looked small.</b>","choices":["Seen","Seeing","Saw","To see"],"answer":"Seen","exp":"도시는 <b>보여지는</b> 쪽(수동) → (Being) <b>Seen</b> ○ Being은 거의 항상 생략해서 <b>p.p.로 바로 시작</b>해요. 하늘에서 보면 그 도시는 작아 보였다 🏙️"},
+{"src":"6. 수동 분사구문 — Being p.p. (보통 Being은 생략)","q":"이번 시험 문장이에요! 빈칸에 알맞은 것을 고르세요.<br><b>When it is served with milk and sugar, oatmeal is a delicious breakfast.</b><br>→ <b>______ with milk and sugar, oatmeal is a delicious breakfast.</b>","choices":["Served","Serving","Serve","To serve"],"answer":"Served","exp":"오트밀은 남에게 <b>제공되는</b> 쪽이에요(수동) → <b>(Being) Served</b> ○ 시험에서 Serving이라고 썼는데, 그러면 '오트밀이 누군가에게 서빙을 해 준다'는 뜻이 돼요 😅 나중에 Being served로 고친 것도 맞는 답이에요 — 다만 <b>Being은 생략하는 게 더 자연스러워요</b>!"},
+{"src":"6. 수동 분사구문 — Being p.p. (보통 Being은 생략)","q":"이번 시험 문장이에요! 빈칸에 알맞은 것을 고르세요.<br><b>As it was uprooted by the storm, the tree fell on the roof.</b><br>→ <b>______ by the storm, the tree fell on the roof.</b>","choices":["Uprooted","Uprooting","It being uprooted","It uprooting"],"answer":"Uprooted","exp":"나무는 <b>뿌리째 뽑힌</b> 쪽(수동) → <b>Uprooted</b> ○ 시험에서 'It being uprooted'라고 썼죠. 그런데 여기서 <b>it은 바로 the tree</b> — 주절 주어와 <b>같아요</b>! 같으면 주어도 Being도 지워요. 자세한 건 다음 카드에서 완전히 정리할게요 🌳"},
+{"src":"6. 수동 분사구문 — Being p.p. (보통 Being은 생략)","q":"빈칸에 알맞은 것을 고르세요.<br><b>______ in easy English, the book is easy to read. [write]</b>","choices":["Written","Writing","Wrote","To write"],"answer":"Written","exp":"책은 <b>쓰여진</b> 쪽 → <b>(Being) Written</b> ○ 쉬운 영어로 쓰여져서 그 책은 읽기 쉽다 📖 수동 분사구문은 <b>p.p.로 문장이 시작</b>한다는 것만 눈에 익히면 끝!"},
+{"src":"6. 수동 분사구문 — Being p.p. (보통 Being은 생략)","type":"short","q":"분사구문으로 바꿀 때 빈칸에 알맞은 한 단어를 쓰세요.<br><b>Because it was made of glass, the box broke easily.</b><br>→ <b>______ of glass, the box broke easily.</b>","hint":"유리로 '만들어진' 것이에요. Being은 생략! (한 단어, 첫 글자 대문자)","answers":["Made"],"answer":"Made","exp":"정답은 <b>Made</b>! 상자는 <b>만들어진</b> 쪽이니 수동 → (Being) <b>Made</b> of glass ○ 유리로 만들어져서 그 상자는 쉽게 깨졌다. 수동이면 <b>Being 생략 + p.p.로 시작</b>, 이 패턴을 손에 익혀요 ✍️"},
+
+/* ═══════════ 3영역 · 한 걸음 더 (31~45) ═══════════ */
+/* 카드7: 주어 남기기/지우기 (31~35) */
+{"src":"7. 주어를 남길까 지울까? (독립분사구문)","q":"빈칸에 알맞은 것을 고르세요.<br><b>______ Friday, we watched a movie together.</b> (금요일이라서 우리는 함께 영화를 봤다.)","choices":["It being","Being","It is","It was being"],"answer":"It being","exp":"요일을 나타내는 주어는 <b>It</b>인데, 주절 주어는 <b>we</b> — <b>서로 다르죠</b>! 다르면 주어를 <b>남겨요</b> → <b>It being Friday</b> ○ 그냥 'Being Friday'라고 하면 '우리가 금요일이라서'라는 이상한 뜻이 돼요 📅"},
+{"src":"7. 주어를 남길까 지울까? (독립분사구문)","q":"빈칸에 알맞은 것을 고르세요.<br><b>______ no food in the fridge, we ordered pizza.</b> (냉장고에 음식이 없어서 우리는 피자를 시켰다.)","choices":["There being","Being","There is","There been"],"answer":"There being","exp":"'There is~' 문장을 분사구문으로 바꾸면 <b>There being~</b>이 돼요! 여기서도 주어(there)가 주절 주어(we)와 달라서 <b>남기는</b> 거예요 🍕 There is → There being, 이건 통째로 외워두면 편해요."},
+{"src":"7. 주어를 남길까 지울까? (독립분사구문)","q":"다음 중 어법상 <u>틀린</u> 것을 고르세요.","choices":["It being uprooted by the storm, the tree fell on the roof.","Uprooted by the storm, the tree fell on the roof.","It being Friday, I watched a movie.","There being no bus, we walked home."],"answer":"It being uprooted by the storm, the tree fell on the roof.","exp":"여기서 <b>it = the tree</b>! 주절 주어와 <b>같으니까 지워야</b> 해요 → <b>Uprooted by the storm</b> ○ 시험 08번에서 바로 이 실수가 나왔어요. ③번의 It은 '요일'이라 the tree와 달리 주절 주어(I)와 다르니 남기는 게 맞고, ④번 There도 마찬가지예요. <b>같으면 지우고, 다르면 남긴다</b> — 이 한 줄이 전부! 🔑"},
+{"src":"7. 주어를 남길까 지울까? (독립분사구문)","q":"분사구문으로 바꿀 때 빈칸에 알맞은 것을 고르세요.<br><b>As the sun rose, we started climbing.</b><br>→ <b>______, we started climbing.</b>","choices":["The sun rising","Rising","The sun rose","The sun risen"],"answer":"The sun rising","exp":"해(the sun)와 우리(we)는 <b>다른 주어</b>죠! 다르면 <b>주어를 남기고</b> 동사를 -ing로 → <b>The sun rising</b> ○ 🌄 그냥 'Rising'이라고 하면 '우리가 떠오르면서'가 되어 버려요 😄"},
+{"src":"7. 주어를 남길까 지울까? (독립분사구문)","type":"short","q":"분사구문으로 바꿀 때 빈칸에 알맞은 말을 쓰세요.<br><b>Because he was surprised by the news, he couldn't speak.</b><br>→ <b>______ by the news, he couldn't speak.</b>","hint":"그가 놀람을 '당한' 쪽! 주어가 같으니 지우고, Being도 생략해요 (첫 글자 대문자)","answers":["Surprised","Being surprised"],"answer":"Surprised","exp":"정답은 <b>Surprised</b>! (Being surprised도 맞지만 Being은 생략하는 게 자연스러워요.) he = he로 <b>주어가 같으니 지우고</b>, 놀람을 <b>받은</b> 쪽이니 <b>p.p.</b>! 그 소식에 놀라서 그는 말을 할 수 없었다 😲"},
+/* 카드8: 완료 분사구문 (36~40) */
+{"src":"8. 완료 분사구문 — having p.p. / having been p.p.","q":"빈칸에 알맞은 것을 고르세요.<br><b>______ my homework, I went out to play.</b> (숙제를 다 끝내고 나서 나는 놀러 나갔다.)","choices":["Having finished","Have finished","Being finished","Finished"],"answer":"Having finished","exp":"숙제를 끝낸 게 <b>먼저</b>, 나간 게 <b>나중</b> → 시간 차이가 있으니 <b>Having p.p.</b> → <b>Having finished</b> ○ 'Have finished'는 동사원형이라 분사 자리에 못 오고, 'Being finished'는 내가 끝내진 게 아니라서 ✗예요 📚"},
+{"src":"8. 완료 분사구문 — having p.p. / having been p.p.","q":"이번 시험 문장이에요! 빈칸에 알맞은 것을 고르세요.<br><b>Since the concert was canceled, the audience is demanding a refund.</b><br>→ <b>The concert ______ canceled, the audience is demanding a refund.</b>","choices":["having been","being","has been","was"],"answer":"having been","exp":"취소는 <b>이미 지난 일</b>, 환불 요구는 <b>지금</b> — 시간 차이가 있죠! 게다가 콘서트는 <b>취소당한</b> 쪽(수동) → <b>having been p.p.</b> → <b>The concert having been canceled</b> ○ 시험에서 being이라고 썼다가 having been으로 고친 게 정답이었어요 👏 (concert ≠ audience라서 주어 The concert를 남긴 것도 정확!)"},
+{"src":"8. 완료 분사구문 — having p.p. / having been p.p.","q":"빈칸에 알맞은 것을 고르세요.<br><b>______ the book twice, I know the story very well.</b> (그 책을 두 번 읽어서 나는 그 이야기를 아주 잘 안다.)","choices":["Having read","Have read","Being read","Having been read"],"answer":"Having read","exp":"책을 읽은 게 <b>먼저</b>, 아는 건 <b>지금</b> → <b>Having p.p.</b>! 그리고 내가 책을 <b>읽는</b> 쪽(능동)이니 having been read가 아니라 <b>Having read</b> ○ 📕 능동은 having p.p., 수동은 having been p.p.!"},
+{"src":"8. 완료 분사구문 — having p.p. / having been p.p.","q":"다음 중 어법상 <u>틀린</u> 것을 고르세요.","choices":["Have finished dinner, we went for a walk.","Having finished dinner, we went for a walk.","Having been born in Seoul, he speaks Korean well.","Having been canceled, the game was rescheduled."],"answer":"Have finished dinner, we went for a walk.","exp":"분사구문은 반드시 <b>-ing 또는 p.p.</b>로 시작해요. <b>Have</b>는 동사원형이라 올 수 없어요 → <b>Having finished</b> ○ 나머지 셋은 전부 맞아요 — 능동 완료(Having finished), 수동 완료(Having been born / Having been canceled) 💪"},
+{"src":"8. 완료 분사구문 — having p.p. / having been p.p.","type":"short","q":"분사구문으로 바꿀 때 빈칸에 알맞은 <b>두 단어</b>를 쓰세요.<br><b>Because I had lost my key, I couldn't open the door.</b><br>→ <b>______ ______ my key, I couldn't open the door.</b>","hint":"열쇠를 잃어버린 게 '먼저'예요! having + p.p. (두 단어, 첫 글자 대문자)","answers":["Having lost"],"answer":"Having lost","exp":"정답은 <b>Having lost</b>! 열쇠를 잃어버린 게 <b>먼저</b>, 문을 못 연 게 <b>나중</b>이라 완료 분사구문 → <b>Having lost my key</b> ○ lose–lost–<b>lost</b>, p.p. 형태 정확하게! 🔑"},
+/* 카드9: with + 목적어 + 분사 (41~45) */
+{"src":"9. with + 목적어 + 분사 (~한 채로)","q":"빈칸에 알맞은 것을 고르세요.<br><b>She listened to me ______ her arms folded.</b> (그녀는 팔짱을 낀 채로 내 말을 들었다.)","choices":["with","and","by","for"],"answer":"with","exp":"'<b>~한 채로</b>'는 <b>with + 목적어 + 분사</b> 세트! → with her arms <b>folded</b> ○ 이 <b>with를 빠뜨리는 것</b>이 가장 흔한 감점 포인트예요. 우리말에 '~한 채로 / ~하면서'가 보이면 자동으로 with를 먼저 쓰세요 ✍️"},
+{"src":"9. with + 목적어 + 분사 (~한 채로)","q":"빈칸에 알맞은 형태를 고르세요.<br><b>He fell asleep with the TV ______ on. [turn]</b>","choices":["turned","turning","turn","to turn"],"answer":"turned","exp":"TV는 스스로 켜지는 게 아니라 <b>켜진</b> 상태(당함) → <b>p.p.</b> → <b>turned</b> ○ 그는 TV를 켜 둔 채로 잠들었다 📺 with 뒤 목적어가 <b>당하는</b> 쪽이면 언제나 p.p.!"},
+{"src":"9. with + 목적어 + 분사 (~한 채로)","q":"빈칸에 알맞은 형태를 고르세요.<br><b>She sat under the tree with her daughter ______ a picture. [draw]</b>","choices":["drawing","drawn","draw","draws"],"answer":"drawing","exp":"딸이 <b>스스로 그림을 그리는</b> 것(능동) → <b>-ing</b> → <b>drawing</b> ○ 🎨 with 뒤 목적어가 <b>스스로 하는</b> 동작이면 -ing, <b>당하는</b> 것이면 p.p. — 딱 이 한 가지만 판단하면 돼요!"},
+{"src":"9. with + 목적어 + 분사 (~한 채로)","q":"이번 시험 문장이에요! 우리말과 같도록 알맞은 것을 고르세요.<br><b>'그녀는 자신의 딸이 그들 앞에 있는 꽃들을 그리게 둔 채로 나무 아래 앉아 있었다.'</b><br>She sat under the tree, ______.","choices":["with her daughter drawing the flowers in front of them","with her daughter drawn the flowers in front of them","with her daughter draws the flowers in front of them","her daughter drawing the flowers in front of"],"answer":"with her daughter drawing the flowers in front of them","exp":"<b>with</b>(~한 채로) + <b>her daughter</b>(목적어) + <b>drawing</b>(딸이 스스로 그림 → -ing) + <b>the flowers in front of them</b>(끝까지!) ○ 시험에서 영광이는 개념은 맞았는데 앞에 drawing을 하나 더 쓰고, 마지막 <b>in front of them</b>을 끝맺지 못했어요. 다 쓰고 나서 <b>소리 내어 한 번 읽기</b>가 최고의 검토법이에요 🗣️"},
+{"src":"9. with + 목적어 + 분사 (~한 채로)","type":"short","q":"빈칸에 알맞은 한 단어를 쓰세요.<br><b>She listened to music with her eyes ______. [close]</b><br>(그녀는 눈을 감은 채로 음악을 들었다.)","hint":"눈은 '감겨지는' 쪽이에요! (한 단어)","answers":["closed"],"answer":"closed","exp":"정답은 <b>closed</b>! 눈은 스스로 감는 게 아니라 <b>감긴</b> 상태(당함) → <b>p.p.</b> 🎧 with her eyes <b>closed</b> / with his arms <b>folded</b> / with the door <b>locked</b> — 이 세 개는 세트로 외워두면 시험에서 바로 나와요!"}
+];
+
+var SECTIONS = [
+  { name: "1영역 · 분사의 기본", start: 0,  end: 15 },
+  { name: "2영역 · 분사구문 만들기", start: 15, end: 30 },
+  { name: "3영역 · 한 걸음 더", start: 30, end: 45 }
+];
+var SEC_SIZE = 15;
+function secIndex(i) { return Math.min(SECTIONS.length - 1, Math.floor(i / SEC_SIZE)); }
+
+/* ══════ 정답 위치 균등 분산 셔플 (주관식 제외, 영역별로 따로 분산) ══════ */
+function shuffleArr(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function balancedAssign(n, k) {
+  var pool = [];
+  var base = Math.floor(n / k);
+  for (var p = 0; p < k; p++) { for (var c = 0; c < base; c++) pool.push(p); }
+  var remainder = n - pool.length;
+  var extraPositions = shuffleArr([0, 1, 2, 3]).slice(0, remainder);
+  extraPositions.forEach(function (p) { pool.push(p); });
+  return shuffleArr(pool);
+}
+(function prepareShuffledChoices() {
+  SECTIONS.forEach(function (sec) {
+    var mcqIdx = [];
+    for (var idx = sec.start; idx < sec.end; idx++) {
+      if (ALL[idx].type !== "short") mcqIdx.push(idx);
+    }
+    var targetPositions = balancedAssign(mcqIdx.length, 4);
+    mcqIdx.forEach(function (idx, mi) {
+      var q = ALL[idx];
+      var shuffled = shuffleArr(q.choices);
+      var curPos = shuffled.indexOf(q.answer);
+      var target = targetPositions[mi];
+      var tmp = shuffled[target]; shuffled[target] = shuffled[curPos]; shuffled[curPos] = tmp;
+      q.shuffled = shuffled;
+    });
+  });
+})();
+
+/* ══════ 주관식 답 비교 (대소문자·공백·문장부호 관대하게) ══════ */
+function normAns(s) {
+  return String(s).toLowerCase()
+    .replace(/[‘’ʼ]/g, "'")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/[.!?,]+$/g, "")
+    .trim();
+}
+function shortOk(q, typed) {
+  var t = normAns(typed);
+  return q.answers.some(function (a) { return normAns(a) === t; });
+}
+
+/* ══════ 진행 상태 ══════ */
+var studentName = "";
+var current = 0;
+var answersLog = [];
+var elapsed = [0, 0, 0];
+var sent = [false, false, false];
+var lastTick = 0;
+
+/* ══════ 진행 자동 저장 ══════ */
+var SAVE_KEY = "clinic-kyg-0815";
+function saveState() {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify({
+      v: 1, name: studentName, current: current, log: answersLog, elapsed: elapsed, sent: sent,
+      choices: ALL.map(function (q) { return q.shuffled || null; })
+    }));
+  } catch (e) {}
+}
+function loadState() {
+  try {
+    var s = JSON.parse(localStorage.getItem(SAVE_KEY));
+    return (s && s.v === 1 && s.name && s.log) ? s : null;
+  } catch (e) { return null; }
+}
+function clearState() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+
+function show(id) {
+  ["start-card", "resume-card", "quiz-card", "sec-result-card"].forEach(function (c) {
+    document.getElementById(c).classList.toggle("hidden", c !== id);
+  });
+  window.scrollTo(0, 0);
+}
+
+/* ══════ 시작 / 이어하기 ══════ */
+var nameInput = document.getElementById("name-input");
+var startBtn = document.getElementById("start-btn");
+nameInput.addEventListener("input", function () {
+  startBtn.disabled = nameInput.value.trim().length === 0;
+});
+nameInput.addEventListener("keydown", function (e) {
+  if (e.key === "Enter" && !startBtn.disabled) startBtn.click();
+});
+startBtn.addEventListener("click", function () {
+  studentName = nameInput.value.trim();
+  if (!studentName) return;
+  clearState();
+  current = 0; answersLog = []; elapsed = [0, 0, 0]; sent = [false, false, false];
+  lastTick = Date.now();
+  saveState();
+  show("quiz-card");
+  showQuestion();
+});
+
+var savedState = loadState();
+if (savedState && savedState.current < ALL.length && savedState.log.length > 0) {
+  document.getElementById("resume-info").textContent =
+    savedState.name + " · " + savedState.log.length + "문제까지 푼 기록이 있어요. 이어서 풀까요?";
+  show("resume-card");
+}
+document.getElementById("resume-btn").addEventListener("click", function () {
+  studentName = savedState.name;
+  current = savedState.current;
+  answersLog = savedState.log;
+  elapsed = savedState.elapsed || [0, 0, 0];
+  sent = savedState.sent || [false, false, false];
+  if (savedState.choices) {
+    ALL.forEach(function (q, i) { if (savedState.choices[i]) q.shuffled = savedState.choices[i]; });
+  }
+  lastTick = Date.now();
+  var si = secIndex(Math.max(0, current - 1));
+  if (current === SECTIONS[si].end && answersLog.length === current) {
+    showSectionResult(si);
+  } else {
+    show("quiz-card");
+    showQuestion();
+  }
+});
+document.getElementById("restart-btn").addEventListener("click", function () {
+  clearState();
+  show("start-card");
+});
+
+/* ══════ 문제 표시 ══════ */
+var CIRCLED = ["①", "②", "③", "④"];
+function showQuestion() {
+  var q = ALL[current];
+  var si = secIndex(current);
+  var sec = SECTIONS[si];
+  document.getElementById("prog-num").textContent =
+    sec.name.split(" (")[0] + "  ·  " + (current - sec.start + 1) + " / " + (sec.end - sec.start);
+  document.getElementById("prog-pct").textContent = "전체 " + Math.round(current / ALL.length * 100) + "%";
+  document.getElementById("bar-fill").style.width = ((current - sec.start) / (sec.end - sec.start) * 100) + "%";
+  document.getElementById("srctag").textContent = q.src;
+  document.getElementById("tipbox").innerHTML = '<span class="tip-label">💡 개념 + 이번 시험 포인트 먼저 읽기</span>' + (TIPS[q.src] || "");
+  document.getElementById("qtext").innerHTML = "Q" + (current + 1) + ". " + q.q;
+  var box = document.getElementById("choices");
+  box.innerHTML = "";
+  if (q.type === "short") {
+    document.getElementById("keyhint").classList.add("hidden");
+    var wrapDiv = document.createElement("div");
+    wrapDiv.className = "short-box";
+    var inp = document.createElement("input");
+    inp.type = "text";
+    inp.id = "short-input";
+    inp.autocomplete = "off";
+    inp.placeholder = "답을 직접 입력하세요 (영어)";
+    var hint = document.createElement("p");
+    hint.className = "short-hint";
+    hint.textContent = q.hint ? "✍️ " + q.hint : "✍️ 철자까지 정확하게 쓰세요";
+    var submitBtn = document.createElement("button");
+    submitBtn.className = "btn";
+    submitBtn.textContent = "확인";
+    submitBtn.addEventListener("click", function () {
+      var v = inp.value.trim();
+      if (!v) { inp.focus(); return; }
+      pick(v);
+    });
+    inp.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); submitBtn.click(); }
+    });
+    wrapDiv.appendChild(inp);
+    wrapDiv.appendChild(hint);
+    wrapDiv.appendChild(submitBtn);
+    box.appendChild(wrapDiv);
+    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 50);
+  } else {
+    document.getElementById("keyhint").classList.remove("hidden");
+    q.shuffled.forEach(function (c, i) {
+      var b = document.createElement("button");
+      b.className = "choice";
+      b.innerHTML = '<span class="num">' + CIRCLED[i] + "</span>" + c;
+      b.addEventListener("click", function () { pick(c); });
+      box.appendChild(b);
+    });
+  }
+  lastTick = Date.now();
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener("keydown", function (e) {
+  if (document.getElementById("quiz-card").classList.contains("hidden")) return;
+  if (document.getElementById("short-input") && document.activeElement === document.getElementById("short-input")) return;
+  var q = ALL[current];
+  if (!q || q.type === "short") return;
+  var n = parseInt(e.key, 10);
+  if (n >= 1 && n <= q.shuffled.length) pick(q.shuffled[n - 1]);
+});
+
+var locked = false;
+function pick(choice) {
+  if (locked) return; locked = true;
+  var q = ALL[current];
+  var si = secIndex(current);
+  var ok = (q.type === "short") ? shortOk(q, choice) : (choice === q.answer);
+  answersLog.push({ no: current + 1, ok: ok, chosen: choice, answer: q.answer });
+  elapsed[si] += Math.min(120, Math.round((Date.now() - lastTick) / 1000));
+  current++;
+  saveState();
+  setTimeout(function () {
+    locked = false;
+    if (current === SECTIONS[si].end) showSectionResult(si);
+    else showQuestion();
+  }, 250);
+}
+
+/* ══════ 영역 결과 ══════ */
+function secStats(si) {
+  var sec = SECTIONS[si];
+  var slice = answersLog.slice(sec.start, sec.end);
+  var score = slice.filter(function (l) { return l.ok; }).length;
+  var wrong = slice.filter(function (l) { return !l.ok; }).map(function (l) { return l.no; });
+  return { slice: slice, score: score, total: sec.end - sec.start, wrong: wrong };
+}
+
+function sectionMsg(si) {
+  var st = secStats(si);
+  return "[영핏 분사 기초 클리닉 " + (si + 1) + "/3 결과]\n학생: " + studentName +
+         "\n영역: " + SECTIONS[si].name +
+         "\n점수: " + st.score + "/" + st.total +
+         "\n풀이 시간: " + Math.max(1, Math.round(elapsed[si] / 60)) + "분" +
+         "\n틀린 문항: " + (st.wrong.length ? st.wrong.join(", ") : "없음 👏") +
+         "\n- 영핏 지나티처";
+}
+function totalMsg() {
+  var parts = [0, 1, 2].map(function (si) {
+    var st = secStats(si);
+    return (si + 1) + "영역 " + st.score + "/" + st.total;
+  });
+  var totalScore = answersLog.filter(function (l) { return l.ok; }).length;
+  var allWrong = answersLog.filter(function (l) { return !l.ok; }).map(function (l) { return l.no; });
+  return "[영핏 분사 기초 클리닉 최종 결과]\n학생: " + studentName +
+         "\n퀴즈: 김영광 분사 기초 다지기 클리닉 (45문항)" +
+         "\n" + parts.join(" / ") +
+         "\n총점: " + totalScore + "/" + ALL.length +
+         "\n틀린 문항: " + (allWrong.length ? allWrong.join(", ") : "없음 👏") +
+         "\n- 영핏 지나티처";
+}
+function copyText(btn, text, doneLabel) {
+  navigator.clipboard.writeText(text).then(function () {
+    btn.textContent = doneLabel;
+  }).catch(function () {
+    prompt("아래 내용을 길게 눌러 복사하세요", text);
+  });
+}
+
+function showSectionResult(si) {
+  var st = secStats(si);
+  var isLast = si === SECTIONS.length - 1;
+  document.getElementById("sec-result-title").textContent =
+    isLast ? "모든 영역 완료! 정말 수고했어요 🎉" : (si + 1) + "영역 완료! 잘했어요 👏";
+  document.getElementById("sec-score").textContent = st.score + " / " + st.total;
+  document.getElementById("sec-wrong").textContent =
+    st.wrong.length ? "틀린 문항: " + st.wrong.join(", ") : "이 영역 전부 정답! 최고예요! 🏆";
+
+  var copyBtn = document.getElementById("sec-copy-btn");
+  copyBtn.textContent = (si + 1) + "영역 결과 복사 (카톡용)";
+  copyBtn.onclick = function () { copyText(copyBtn, sectionMsg(si), "복사 완료! 카톡에 붙여넣기 하세요 ✓"); };
+
+  var nextBtn = document.getElementById("next-sec-btn");
+  if (isLast) {
+    nextBtn.classList.add("hidden");
+    var totalScore = answersLog.filter(function (l) { return l.ok; }).length;
+    document.getElementById("total-block").classList.remove("hidden");
+    document.getElementById("total-score").textContent = totalScore + " / " + ALL.length;
+    document.getElementById("total-detail").textContent =
+      [0, 1, 2].map(function (s) { var t = secStats(s); return (s + 1) + "영역 " + t.score + "/" + t.total; }).join("  ·  ");
+    var totalBtn = document.getElementById("total-copy-btn");
+    totalBtn.onclick = function () { copyText(totalBtn, totalMsg(), "복사 완료! 카톡에 붙여넣기 하세요 ✓"); };
+  } else {
+    nextBtn.classList.remove("hidden");
+    document.getElementById("total-block").classList.add("hidden");
+    nextBtn.textContent = "쉬었다가 " + (si + 2) + "영역 시작하기 →";
+    nextBtn.onclick = function () {
+      show("quiz-card");
+      showQuestion();
+    };
+  }
+
+  var expBox = document.getElementById("sec-explanations");
+  expBox.innerHTML = "";
+  st.slice.forEach(function (log) {
+    var q = ALL[log.no - 1];
+    var d = document.createElement("div");
+    d.className = "exp" + (log.ok ? "" : " wrong");
+    var ansLine = log.ok ? "" : '<span class="ans-line">내가 쓴/고른 답: ' + String(log.chosen).replace(/</g, "&lt;") + " → 정답: " + q.answer.replace(/<[^>]*>/g, "") + "</span>";
+    d.innerHTML = '<div class="exp-head"><b>Q' + log.no + " (" + q.src + ") " +
+      (log.ok ? "정답! ✓" : "오답 - 다시 보기") + "</b></div>" + ansLine + q.exp;
+    expBox.appendChild(d);
+  });
+
+  if (!sent[si]) {
+    sent[si] = true;
+    saveState();
+    engfitSubmit({
+      quizId: "clinic-kyg-0815-p" + (si + 1),
+      quizTitle: "김영광 분사 기초 클리닉 " + (si + 1) + "영역",
+      student: studentName,
+      score: st.score,
+      total: st.total,
+      wrong: st.wrong,
+      durationSec: elapsed[si],
+      detail: st.slice
+    });
+  }
+  show("sec-result-card");
+}
+</script>
+</body>
+</html>
